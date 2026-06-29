@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Deposit Money</h1>
+    <p>Deposit funds into a bank account</p>
+</div>
+
+<div class="form-container">
+    <form method="post" class="form">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="{{ form.account_number.id_for_label }}">Account Number</label>
+            {{ form.account_number }}
+            {% if form.account_number.errors %}
+                <div class="error">{{ form.account_number.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.amount.id_for_label }}">Amount to Deposit</label>
+            {{ form.amount }}
+            {% if form.amount.errors %}
+                <div class="error">{{ form.amount.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success">Deposit</button>
+            <a href="{% url 'accounts_list' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<div class="info-section">
+    <h3>Instructions</h3>
+    <ul>
+        <li>Enter the account number where you want to deposit money</li>
+        <li>Enter the amount you wish to deposit</li>
+        <li>Amount must be greater than zero</li>
+        <li>The account balance will be updated automatically</li>
+    </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Account Details</h1>
+    <p>View account information</p>
+</div>
+
+<div class="account-details">
+    <div class="detail-card">
+        <h2>Account Information</h2>
+        <div class="detail-row">
+            <span class="detail-label">Account Number:</span>
+            <span class="detail-value">{{ account.account_number }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Account Holder Name:</span>
+            <span class="detail-value">{{ account.account_holder_name }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Email:</span>
+            <span class="detail-value">{{ account.email }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Phone Number:</span>
+            <span class="detail-value">{{ account.phone_number }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Address:</span>
+            <span class="detail-value">{{ account.address }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Account Type:</span>
+            <span class="detail-value">{{ account.get_account_type_display }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Current Balance:</span>
+            <span class="detail-value balance-positive">${{ account.balance|floatformat:2 }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Created Date:</span>
+            <span class="detail-value">{{ account.created_date|date:"Y-m-d H:i" }}</span>
+        </div>
+    </div>
+
+    <div class="action-buttons">
+        <a href="{% url 'edit_account' account.id %}" class="btn btn-warning">Edit Account</a>
+        <a href="{% url 'delete_account' account.id %}" class="btn btn-danger">Delete Account</a>
+        <a href="{% url 'balance' account.id %}" class="btn btn-primary">View Balance</a>
+        <a href="{% url 'accounts_list' %}" class="btn btn-secondary">Back to Accounts</a>
+    </div>
+</div>
+{% endblock %}

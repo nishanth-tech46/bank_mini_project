@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Account Balance</h1>
+    <p>View balance and transaction history for {{ account.account_number }}</p>
+</div>
+
+<div class="balance-cards">
+    <div class="card card-blue">
+        <div class="card-icon">💰</div>
+        <div class="card-content">
+            <h3>Current Balance</h3>
+            <p class="card-value">${{ account.balance|floatformat:2 }}</p>
+        </div>
+    </div>
+    <div class="card card-green">
+        <div class="card-icon">📥</div>
+        <div class="card-content">
+            <h3>Last Deposit</h3>
+            <p class="card-value">
+                {% if last_deposit %}
+                    ${{ last_deposit.amount|floatformat:2 }}
+                {% else %}
+                    $0.00
+                {% endif %}
+            </p>
+        </div>
+    </div>
+    <div class="card card-red">
+        <div class="card-icon">📤</div>
+        <div class="card-content">
+            <h3>Last Withdrawal</h3>
+            <p class="card-value">
+                {% if last_withdrawal %}
+                    ${{ last_withdrawal.amount|floatformat:2 }}
+                {% else %}
+                    $0.00
+                {% endif %}
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="transaction-history-section">
+    <h2>Transaction History</h2>
+    {% if transaction_history %}
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for transaction in transaction_history %}
+                        <tr>
+                            <td>{{ transaction.transaction_id }}</td>
+                            <td>
+                                <span class="badge badge-{{ transaction.transaction_type }}">
+                                    {{ transaction.get_transaction_type_display }}
+                                </span>
+                            </td>
+                            <td>${{ transaction.amount|floatformat:2 }}</td>
+                            <td>{{ transaction.date_time|date:"Y-m-d H:i" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="no-data">No transactions found for this account.</p>
+    {% endif %}
+</div>
+
+<div class="action-buttons">
+    <a href="{% url 'deposit' %}" class="btn btn-success">Deposit Money</a>
+    <a href="{% url 'withdraw' %}" class="btn btn-danger">Withdraw Money</a>
+    <a href="{% url 'view_account' account.id %}" class="btn btn-secondary">Back to Account</a>
+</div>
+{% endblock %}

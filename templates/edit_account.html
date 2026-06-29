@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Edit Account</h1>
+    <p>Update account information for {{ account.account_number }}</p>
+</div>
+
+<div class="form-container">
+    <form method="post" class="form">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="{{ form.account_number.id_for_label }}">Account Number</label>
+            {{ form.account_number }}
+            {% if form.account_number.errors %}
+                <div class="error">{{ form.account_number.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.account_holder_name.id_for_label }}">Account Holder Name</label>
+            {{ form.account_holder_name }}
+            {% if form.account_holder_name.errors %}
+                <div class="error">{{ form.account_holder_name.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.email.id_for_label }}">Email</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+                <div class="error">{{ form.email.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.phone_number.id_for_label }}">Phone Number</label>
+            {{ form.phone_number }}
+            {% if form.phone_number.errors %}
+                <div class="error">{{ form.phone_number.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.address.id_for_label }}">Address</label>
+            {{ form.address }}
+            {% if form.address.errors %}
+                <div class="error">{{ form.address.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.account_type.id_for_label }}">Account Type</label>
+            {{ form.account_type }}
+            {% if form.account_type.errors %}
+                <div class="error">{{ form.account_type.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.balance.id_for_label }}">Balance</label>
+            {{ form.balance }}
+            {% if form.balance.errors %}
+                <div class="error">{{ form.balance.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Update Account</button>
+            <a href="{% url 'view_account' account.id %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

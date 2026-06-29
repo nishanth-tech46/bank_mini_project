@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Withdraw Money</h1>
+    <p>Withdraw funds from a bank account</p>
+</div>
+
+<div class="form-container">
+    <form method="post" class="form">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="{{ form.account_number.id_for_label }}">Account Number</label>
+            {{ form.account_number }}
+            {% if form.account_number.errors %}
+                <div class="error">{{ form.account_number.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.amount.id_for_label }}">Amount to Withdraw</label>
+            {{ form.amount }}
+            {% if form.amount.errors %}
+                <div class="error">{{ form.amount.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Withdraw</button>
+            <a href="{% url 'accounts_list' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<div class="info-section">
+    <h3>Instructions</h3>
+    <ul>
+        <li>Enter the account number from which you want to withdraw money</li>
+        <li>Enter the amount you wish to withdraw</li>
+        <li>Amount must be greater than zero</li>
+        <li>You cannot withdraw more than the available balance</li>
+        <li>The account balance will be updated automatically</li>
+    </ul>
+</div>
+{% endblock %}

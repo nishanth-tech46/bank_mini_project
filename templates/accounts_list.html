@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Accounts List</h1>
+    <p>View and manage all bank accounts</p>
+</div>
+
+<div class="search-section">
+    <form method="get" class="search-form">
+        <input type="text" name="query" value="{{ search_query }}" placeholder="Search by account number or name" class="search-input">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a href="{% url 'accounts_list' %}" class="btn btn-secondary">Clear</a>
+    </form>
+    <a href="{% url 'create_account' %}" class="btn btn-success">Create New Account</a>
+</div>
+
+{% if accounts %}
+    <div class="table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Account Number</th>
+                    <th>Account Holder</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Account Type</th>
+                    <th>Balance</th>
+                    <th>Created Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for account in accounts %}
+                    <tr>
+                        <td>{{ account.account_number }}</td>
+                        <td>{{ account.account_holder_name }}</td>
+                        <td>{{ account.email }}</td>
+                        <td>{{ account.phone_number }}</td>
+                        <td>{{ account.get_account_type_display }}</td>
+                        <td class="balance-positive">${{ account.balance|floatformat:2 }}</td>
+                        <td>{{ account.created_date|date:"Y-m-d" }}</td>
+                        <td>
+                            <a href="{% url 'view_account' account.id %}" class="btn btn-sm btn-info">View</a>
+                            <a href="{% url 'edit_account' account.id %}" class="btn btn-sm btn-warning">Edit</a>
+                            <a href="{% url 'delete_account' account.id %}" class="btn btn-sm btn-danger">Delete</a>
+                            <a href="{% url 'balance' account.id %}" class="btn btn-sm btn-primary">Balance</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="no-data">
+        <p>No accounts found. <a href="{% url 'create_account' %}">Create your first account</a></p>
+    </div>
+{% endif %}
+{% endblock %}
